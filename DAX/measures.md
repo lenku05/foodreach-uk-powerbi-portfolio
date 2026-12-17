@@ -3,6 +3,8 @@
 **Date**: [05/2/2026]
 **Project**: FoodReach UK Impact Dashboard
 
+> FoodReach UK is a fictional charity and the data is synthetic. Some dashboard values are being corrected: see the [README](../README.md#dashboard-status).
+
 **What This Document Is**
 
 This is where I keep all my DAX formulas with notes about what they do and why I built them. If you're looking at my Power BI file and wondering "what does this measure do?", this is your answer key.
@@ -11,7 +13,7 @@ This is where I keep all my DAX formulas with notes about what they do and why I
 
 **Total Parcels**
 
-What it does: Adds up all the food parcels we gave out.
+What it does: Adds up all the food parcels in the data.
 daxTotal Parcels = SUM(Fact_FoodBank[Total_Parcels])
 Why I need it: This is the main number everything else is based on. Every dashboard needs a "total" measure.
 Where I use it: Everywhere! KPI cards, charts, calculations.
@@ -38,7 +40,7 @@ DIVIDE(
     0
 )
 Why DIVIDE instead of just "/": If there are zero parcels somewhere, regular division crashes with an error. DIVIDE just returns 0 instead. Learned this the hard way!
-Shows as: 38.2% (meaning 38.2% of parcels support kids)
+Shows as: 37.5% (meaning 37.5% of parcels support children)
 
 **Total Locations**
 
@@ -119,7 +121,7 @@ What VAR means: It stores the growth rate so I don't have to calculate it multip
 
 **Why I built this:**
 
-Originally I just had percentages. But when presenting to stakeholders, they don't want to do mental math. They want: "Is this red, amber, or green?" This answers that instantly.
+Originally I just had percentages. But stakeholders would not want to do mental maths. They would ask: "Is this red, amber, or green?" This answers that instantly.
 
 Fun mistake: First time I wrote this, I put GrowthRate > 20 instead of GrowthRate > 0.20. Everything showed as declining and I was SO confused! Percentages in DAX are decimals (0.20 = 20%, not 20). Took me 20 minutes to figure that out. 😅
 The thresholds:
@@ -163,13 +165,9 @@ RETURN
     
 Why this matters:
 
-London has way more parcels than Newcastle in raw numbers. BUT Newcastle has a smaller population. Per-capita shows Newcastle actually has HIGHER need (107 parcels per 1,000 people vs London's 28).
-This is the measure that changes the story! Without it, we'd just focus on big cities. With it, we see smaller areas in real crisis.
-Example:
+Raw totals favour places with more people. A rate per 1,000 residents makes areas of different sizes comparable.
 
-- Newcastle: 285,000 parcels ÷ 2.65 million people = 107.5 per 1,000
-- London: 250,000 parcels ÷ 8.98 million people = 27.8 per 1,000
-- Newcastle has 4× higher need per capita!
+Status: the values this measure currently shows need checking against the population table, so I don't quote any results from it yet.
 
 
 **How These Connect**
@@ -242,6 +240,6 @@ Performance optimization (my dataset is small, so haven't needed to worry yet)
 
 
 Last updated: [05/02/2026]
-Status: Working measures, ready to explain!
+Status: The year filter, growth and per-1,000 results in the dashboard are being corrected.
 
 Note: These measures work in my specific data model. If you copy them to a different model, you'll need to update table/column names.
