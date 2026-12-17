@@ -85,7 +85,7 @@ To open the dashboard, download the `.pbix` file and open it in Power BI Desktop
 
 ## Contact
 
-ALLAN MPAA: [email](mailto:allanmpaalinked@gmail.com), [LinkedIn](https://www.linkedin.com/in/allan-mpaa-16611a3a8)
+ALLAN MPAA: [email](mailto:allanmpaalinkedin@gmail.com), [LinkedIn](https://www.linkedin.com/in/allan-mpaa-16611a3a8)
 
 ## Licence and credits
 
