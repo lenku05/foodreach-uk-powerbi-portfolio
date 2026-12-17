@@ -1,10 +1,10 @@
 Data Dictionary - FoodReach UK
 
 Dataset: UK Food Bank Distribution Data
-Source: FoodReach UK Operations System (Simulated)
+Source: Synthetic data created for a portfolio project. FoodReach UK is a fictional charity.
 Date Range: January 2021 - December 2024
 Grain: Monthly aggregation by local authority
-Total Records: 2,088
+Total Records: 2,112
 
 Fact Table: Fact_FoodBank
 Description: Core distribution metrics at monthly × location grain
@@ -35,23 +35,24 @@ Decile 8-10: Low deprivation (rare food bank use)
 DimReferral
 Description: Referral source categories
 Field NameData TypeDescriptionExampleReferral_KeyIntegerUnique identifier (primary key)3Referral_SourceTextOrganization/source that referred familyJobcentre Plus
-Records: 8
+Records: 8 named sources, plus Unknown for missing values
 Referral Sources:
 
 Jobcentre Plus (unemployment services) - ~35% of referrals
-Social Services - ~20%
+Social Services - ~17%
 School/College - ~12%
 Health Services - ~10%
 Housing Services - ~8%
 Self Referral - ~7%
 Citizens Advice - ~5%
-Unknown - ~5% (missing data)
+Other Agency - ~3%
+Unknown - ~4% (missing data)
 
 
 Data Quality Notes
 Missing Values
 
-Referral_Source: 5% of records (handled as "Unknown" category)
+Referral_Source: 4.3% of records (90) (handled as "Unknown" category)
 All other fields: 0% missing (complete data)
 
 Data Validation Rules
@@ -85,7 +86,7 @@ Business Glossary
 TermDefinitionFood ParcelEmergency food provision (typically 3 days' worth of nutritionally balanced food)ReferralOfficial recommendation from authorized agency for family to receive food bank supportDeprivation DecileUK government ranking of area poverty (1=poorest, 10=wealthiest)Local AuthorityUK council/government district (e.g., Newcastle City Council)Emergency SupportShort-term food provision during crisis (job loss, benefit delay, unexpected expense)
 
 Source Data Provenance
-Original Source: FoodReach UK Operations Database (Simulated)
+Original Source: Synthetic data, not taken from a real organisation
 Extraction Date: January 2025
 Refresh Frequency: Monthly (real-world deployment)
 Data Steward: Operations Team
